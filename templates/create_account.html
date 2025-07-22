@@ -1,5 +1,3 @@
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,17 +7,29 @@
 </head>
 <body class="create-account-page">
     <h1>Register to unlock your next jet2 holiday</h1>
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <ul class="flashes">
+            {% for message in messages %}
+                <li>{{ message }}</li>
+            {% endfor %}
+            </ul>
+        {% endif %}
+    {% endwith %}
     <form class="account-form" action="/create_account" method="post">
-    <label for="username">Username:</label>
-    <input type="text" id="username" name="username">
+        <label for="username">Username:</label>
+        <input type="text" id="username" name="username" required>
 
-    <label for="password">Password:</label>
-    <input type="password" id="password" name="password">
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" required>
 
-    <label for="email">Email:</label>
-    <input type="email" id="email" name="email">
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required>
 
-    <input type="submit" value="Create Account">
+        <label for="phone_number">Phone Number:</label>
+        <input type="text" id="phone_number" name="phone_number" required>
+
+        <input type="submit" value="Create Account">
 </form>
 
 </body>

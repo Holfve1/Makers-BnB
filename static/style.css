@@ -61,3 +61,18 @@
 .account-form input[type="submit"]:hover {
     background-color: #f0f0f0;
 }
+
+.flashes {
+    list-style-type: none;
+    padding: 10px;
+    margin: 20px 0;
+    border: 1px solid red;
+    background-color: #ffe0e0;
+    color: #a70000;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.flashes li {
+    margin-bottom: 5px;
+}
