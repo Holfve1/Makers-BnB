@@ -1,5 +1,5 @@
 import os
-from flask import Flask, request, render_template
+from flask import Flask, request, render_template, flash
 from lib.database_connection import get_flask_database_connection
 
 # Create a new Flask app
@@ -14,6 +14,19 @@ app = Flask(__name__)
 @app.route('/index', methods=['GET'])
 def get_index():
     return render_template('index.html')
+
+@app.route('/create_account', methods=['POST'])
+def create_account():
+    special_char = "!@£$%&*?."
+    numbers = "0123456789"
+    password = request.form['password']
+    if (
+        len(password) < 8 or
+        not any(char in special_char for char in password) or
+        not any(char in numbers for char in password)
+    ):
+        flash("Password must be at least 8 characters long, include 1 number and 1 special character.")
+        return render_template('create_account.html')
 
 # These lines start the server if you run this file directly
 # They also start the server configured to use the test database

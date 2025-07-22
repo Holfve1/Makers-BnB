@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Create Account</title>
+        <link rel="stylesheet" href="/static/style.css" >
+    </head>
+    <body>
+        <h1 style="text-align: center;">Create Account</h1>
+        <div style="text-align: center;">
+            <form action="/create_account" method="post">
+            <label for="username">Username:</label><br>
+                <input type="password" id="username" name="username"><br><br>
+                <label for="password">Password:</label><br>
+                <input type="text" id="password" name="password"><br><br>
+                <label for="email">Email:</label><br>
+                <input type="email" id="email" name="email"><br><br>
+                <input type="submit" value="Create Account">
+            </form>
+        </div>
+    </body>
+</html>
