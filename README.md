@@ -12,7 +12,7 @@ Everyone in the team should then clone this fork to their local machine to work 
 
 ```shell
 # Set up the virtual environment
-; python -m venv makersbnb-venv
+; 
 
 # Activate the virtual environment
 ; source makersbnb-venv/bin/activate 
