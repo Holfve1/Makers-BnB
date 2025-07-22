@@ -6,7 +6,7 @@ body {
   background-color: #f9f9f9;
 }
 
-.inerconta {
+.inercontainer {
   width: 500px;
   background-color: white;
   padding: 20px;
@@ -137,4 +137,35 @@ header {
 .tooltip:hover .tooltiptext {
   visibility: visible;
   opacity: 1;
+}
+
+.dropdown-container {
+  width: 100%;
+  margin-top: 10px;
+  border: 2px solid black;
+  border-radius: 12px;
+  overflow: hidden;
+  font-weight: bold;
+}
+
+.dropdown-header {
+  padding: 15px;
+  background-color: white;
+  cursor: pointer;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.dropdown-header:hover {
+  background-color: black;
+  color: white;
+}
+
+.dropdown-body {
+  padding: 15px;
+  background-color: white;
+  border-top: 1px solid #000;
+}
+
+.hidden {
+  display: none;
 }
