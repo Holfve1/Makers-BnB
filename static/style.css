@@ -1,0 +1,78 @@
+/* Page-specific layout */
+.create-account-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    font-family: sans-serif;
+    background-color: #fff;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+
+/* Page title */
+.create-account-page h1 {
+    font-size: 30px;
+    margin-bottom: 50px;
+}
+
+/* Form layout */
+.account-form {
+    display: flex;
+    flex-direction: column;
+    width: 250px;
+    border: 2px solid black;
+    margin: 20px;
+    padding: 20px;
+}
+
+/* Label styling */
+.account-form label {
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+/* Input styling */
+.account-form input[type="text"],
+.account-form input[type="password"],
+.account-form input[type="email"] {
+    padding: 8px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+/* Submit button */
+.account-form input[type="submit"] {
+    margin-top: 25px;
+    padding: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    background-color: white;
+    border: 2px solid black;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.account-form input[type="submit"]:hover {
+    background-color: #f0f0f0;
+}
+
+.flashes {
+    list-style-type: none;
+    padding: 10px;
+    margin: 20px 0;
+    border: 1px solid red;
+    background-color: #ffe0e0;
+    color: #a70000;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.flashes li {
+    margin-bottom: 5px;
+}
