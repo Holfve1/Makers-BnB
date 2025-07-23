@@ -1,7 +1,7 @@
 import os
 from flask import Flask, request, render_template, flash
 from lib.database_connection import get_flask_database_connection
-from lib.user_routes import apply_user_routes
+# from lib.user_routes import apply_user_routes
 
 # Create a new Flask app
 app = Flask(__name__)

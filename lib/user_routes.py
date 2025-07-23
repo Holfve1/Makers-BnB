@@ -5,15 +5,6 @@ from lib.user_repositiory import UserRepository
 from lib.user import User
 
 def apply_user_routes(app):
-
-    @app.route('/')
-    def get_index():
-        return render_template('index.html')
-    
-    @app.route('/flash_test')
-    def flash_test():
-        flash("This is a test flash message.")
-        return render_template('create_account.html')
     
     @app.route('/create_account', methods=['GET'])
     def show_create_account_form():
