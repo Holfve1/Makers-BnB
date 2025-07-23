@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>User Page</title>
+  <link rel="stylesheet" href="userpage_style.css">
+</head>
+<body>
+  <div class="inercontainer">
+    <header>user page</header>
+    <div class="user-box">User 1</div>
+
+    <div class="button-row">
+      <button>Add Space</button>
+      <button>Find Space</button>
+    </div>
+
+    <div class="content-row">
+      <div class="card">
+        <div class="tooltip">
+          <label>Title:<br>
+            <input type="text" name="title" class="input-field">
+          </label>
+          <span class="tooltiptext">Enter the name of the space</span>
+        </div>
+
+        <div class="tooltip">
+          <label>Description:<br>
+            <input type="text" name="description" class="input-field">
+          </label>
+          <span class="tooltiptext">Briefly describe your space</span>
+        </div>
+
+        <div class="tooltip">
+          <label>Price:<br>
+            <input type="text" name="price" class="input-field">
+          </label>
+          <span class="tooltiptext">Set the price in USD</span>
+        </div>
+      </div>
+
+      <div class="rounded-button">Up-coming<br>Holidays</div>
+
+      <!-- Dropdown -->
+      <div class="dropdown-container">
+        <div class="dropdown-header" onclick="toggleDropdown()">Your space 2 ▾</div>
+        <div id="dropdown-content" class="dropdown-body hidden">
+          <p>Cuurently you have no saved spaces.</p>
+          <p>Additional info can go here.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+    <!-- Javascript -->
+  <script>
+    function toggleDropdown() {
+      const content = document.getElementById('dropdown-content');
+      content.classList.toggle('hidden');
+    }
+  </script>
+</body>
+</html>
