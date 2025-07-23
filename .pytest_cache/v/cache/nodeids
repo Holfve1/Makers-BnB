@@ -1,0 +1,7 @@
+[
+  "tests/test_app.py::test_get_index[chromium]",
+  "tests/test_database_connection.py::test_database_connection",
+  "tests/test_space.py::test_space_initialises",
+  "tests/test_space.py::test_users_are_equal",
+  "tests/test_space.py::test_users_formatted"
+]
