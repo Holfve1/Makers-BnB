@@ -19,6 +19,11 @@ apply_homepage_routes(app)
 from lib.user_routes import apply_user_routes
 apply_user_routes(app)
 
+from lib.find_space_routes import apply_find_space_routes
+apply_find_space_routes(app)
+
+from lib.userpage_routes import apply_userpage_routes
+apply_userpage_routes(app)
 
 # These lines start the server if you run this file directly
 # They also start the server configured to use the test database
