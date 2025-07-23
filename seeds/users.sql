@@ -1,8 +1,8 @@
-DROP TABLE IF EXISTS users;
-DROP SEQUENCE IF EXISTS users_id_seq;
-
 DROP TABLE IF EXISTS spaces;
 DROP SEQUENCE IF EXISTS spaces_id_seq;
+
+DROP TABLE IF EXISTS users;
+DROP SEQUENCE IF EXISTS users_id_seq;
 
 CREATE SEQUENCE IF NOT EXISTS users_id_seq;
 CREATE TABLE users (
@@ -20,7 +20,7 @@ CREATE TABLE spaces (
     description text,
     price_per_night DECIMAL(10, 2),
     user_id int,
-    constraint fk_user foreign key(user_id) references users(id) on delete cascade
+    CONSTRAINT fk_user FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE CASCADE
 );
 
 INSERT INTO users (username, password, email, phone_number) VALUES ('Dave', 'HelloWorld1!', 'dave@dave.com', '07123456789');
