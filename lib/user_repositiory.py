@@ -24,3 +24,12 @@ class UserRepository():
     def delete(self, id):
         self.connection.execute('DELETE FROM users WHERE id = %s', [id])
         return None
+    
+    def find_by_username(self, username):
+        rows = self.connection.execute(
+        'SELECT * FROM users WHERE username = %s', [username]
+        )
+        if not rows:
+            return None
+        row = rows[0]
+        return User(row['id'], row['username'], row['password'], row['email'], row['phone_number'])
