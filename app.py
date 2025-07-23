@@ -13,6 +13,8 @@ app.secret_key = 'i_dont_get_this'
 # Returns the homepage
 # Try it:
 #   ; open http://localhost:5001/index
+from lib.homepage_routes import apply_homepage_routes
+apply_homepage_routes(app)
 
 from lib.user_routes import apply_user_routes
 apply_user_routes(app)
