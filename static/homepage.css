@@ -1,3 +1,81 @@
+
 body {
-    font-size: 18px;
+  font-family: 'Comic Sans MS', cursive, sans-serif;
+  background-color: #fefae0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  padding: 40px;
+  min-height: 100vh;
+}
+
+h1 {
+  font-size: 36px;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+h2 {
+  font-size: 18px;
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+
+form {
+  width: 100%;
+  max-width: 400px;
+  background-color: white;
+  padding: 30px;
+  border: 2px solid black;
+  border-radius: 20px;
+  box-shadow: 2px 2px 0 black;
+  margin-bottom: 20px;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: bold;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="submit"],
+input[type="button"] {
+  width: 100%;
+  padding: 10px;
+  font-size: 14px;
+  border: 2px solid black;
+  border-radius: 12px;
+  background-color: white;
+  font-family: inherit;
+  margin-top: 4px;
+  margin-bottom: 15px;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+
+input[type="submit"]:hover,
+input[type="button"]:hover {
+  background-color: black;
+  color: white;
+}
+
+
+a input[type="button"] {
+  width: 100%;
+  text-align: center;
+}
+
+
+img {
+  border: 2px solid black;
+  border-radius: 12px;
+  display: block;
+  margin-top: 20px;
+  max-width: 100%;
 }
