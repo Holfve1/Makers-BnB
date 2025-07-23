@@ -14,6 +14,11 @@ with app.app_context():
     apply_homepage_routes(app) 
     apply_user_routes(app)
 
+from lib.find_space_routes import apply_find_space_routes
+apply_find_space_routes(app)
+
+from lib.userpage_routes import apply_userpage_routes
+apply_userpage_routes(app)
 
 if __name__ == '__main__':
     app.run(debug=True, port=int(os.environ.get('PORT', 5001)))
