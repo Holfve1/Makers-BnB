@@ -1,0 +1,6 @@
+<h2>Matching Listings</h2>
+<ul>
+  {% for listing in listings %}
+    <li>{{ listing.person }} — {{ listing.location }} — {{ listing.type }} — £{{ listing.price_per_night }} per night ({{ listing.start_date }} to {{ listing.end_date }})</li>
+  {% endfor %}
+</ul>

@@ -20,5 +20,9 @@ apply_find_space_routes(app)
 from lib.userpage_routes import apply_userpage_routes
 apply_userpage_routes(app)
 
+from lib.booking_routes import apply_booking_routes
+apply_booking_routes(app)
+
+
 if __name__ == '__main__':
     app.run(debug=True, port=int(os.environ.get('PORT', 5001)))

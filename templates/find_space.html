@@ -9,20 +9,25 @@
 <body>
   <div class="container">
     <h2>Find Space</h2>
-    <input type="text" placeholder="City/Area" />
-    <input type="text" placeholder="Type (Apartment/Terraced/Detached)" />
     
-    <div class="row">
-      <input type="date" placeholder="Date (from)" />
-      <input type="date" placeholder="Date (to)" />
-    </div>
-    
-    <div class="row">
-      <input type="number" placeholder="Price (min)" />
-      <input type="number" placeholder="Price (max)" />
-    </div>
+    <!-- ✅ Add form tag with POST method and correct action -->
+    <form action="/find_space" method="post">
+      <!-- ✅ Each input must have a 'name' attribute -->
+      <input type="text" name="location" placeholder="City/Area" required />
+      <input type="text" name="type" placeholder="Type (Apartment/Terraced/Detached)" required />
+      
+      <div class="row">
+        <input type="date" name="start_date" required />
+        <input type="date" name="end_date" required />
+      </div>
+      
+      <div class="row">
+        <input type="number" name="price_min" placeholder="Price (min)" required />
+        <input type="number" name="price_max" placeholder="Price (max)" required />
+      </div>
 
-    <button>Search Button</button>
+      <button type="submit">Search Button</button>
+    </form>
   </div>
 </body>
 </html>
