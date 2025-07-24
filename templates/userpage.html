@@ -8,8 +8,10 @@
 </head>
 <body>
   <div class="inercontainer">
-    <header>user page</header>
-    <div class="user-box">User 1</div>
+    <header>
+      <h1>Welcome {{username}}</h1>
+    </header>
+    <div class="user-box">Email: {{email}}<br>Phone: {{phone_number}}</div>
 
     <div class="button-row">
       <button>Add Space</button>
@@ -46,10 +48,18 @@
 
       <!-- Dropdown -->
       <div class="dropdown-container">
-        <div class="dropdown-header" onclick="toggleDropdown()">Your space 2 ▾</div>
+        <div class="dropdown-header" onclick="toggleDropdown()">Your Spaces ▾</div>
+
         <div id="dropdown-content" class="dropdown-body hidden">
-          <p>Cuurently you have no saved spaces.</p>
-          <p>Additional info can go here.</p>
+          {% if spaces %}
+            <ul>
+              {% for space in spaces %}
+                <li>{{ space.name }}</li>
+              {% endfor %}
+            </ul>
+          {% else %}
+            <p>Currently you have no saved spaces.</p>
+          {% endif %}
         </div>
       </div>
 

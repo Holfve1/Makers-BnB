@@ -17,6 +17,10 @@ class SpaceRepository():
         row = rows[0]
         return Space(row['id'], row['name'], row['description'], row['price_per_night'], row['user_id'])
     
+    def find_by_user_id(self, user_id):
+        rows = self.connection.execute("SELECT * FROM spaces WHERE user_id = %s", [user_id])
+        return [Space(row["id"], row["name"], row["description"], row["price_per_night"], row["user_id"]) for row in rows]
+    
     def create(self, space):
         self.connection.execute('INSERT INTO spaces (name, description, price_per_night, user_id) VALUES(%s, %s, %s, %s)', [space.name, space.description, space.price_per_night, space.user_id])
         return None
