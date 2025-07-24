@@ -9,6 +9,10 @@ def apply_userpage_routes(app):
     def userpage_display():
         return render_template('userpage.html')
     
+    @app.route("/find_space", methods=["POST"])
+    def find_space():
+        return render_template("find_space.html")
+    
     # @app.route("/userpage/save_data", methods=['POST'])
     # def userpage_save_data():
     #     #connection = get_flask_database_connection(app)
