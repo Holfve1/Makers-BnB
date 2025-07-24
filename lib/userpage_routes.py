@@ -8,7 +8,6 @@ from lib.space_repository import SpaceRepository
 def apply_userpage_routes(app):
 
     @app.route('/userpage', methods=['GET'])
-    @app.route('/userpage', methods=['GET'])
     def userpage_display():
         connection = get_flask_database_connection(app)
         user_repo = UserRepository(connection)
@@ -33,3 +32,8 @@ def apply_userpage_routes(app):
             phone_number=user.phone_number,
             spaces=user_spaces
         )
+    
+    @app.route("/find_space", methods=["POST"])
+    def find_space():
+        return render_template("find_space.html")
+
