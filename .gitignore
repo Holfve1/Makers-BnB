@@ -1,5 +1,3 @@
-__pycache__
-.vscode
-.pytest_cache
-screenshot.png
-**venv**
+__pycache__/\makersbnb-venv/
+
+makersbnb-venv/
