@@ -1,47 +1,39 @@
 <!DOCTYPE html>
 <html>
-    <head>
-        <title>MakersBnB</title>
+<head>
+    <title>MakersBnB</title>
+    <link rel="stylesheet" href="/static/homepage.css">
+</head>
+<body>
+    <audio controls>
+        <source src="/static/audio/jet2holiday_with_makersbnb_voice.mp3" type="audio/mpeg">
+    </audio>
+    <h1>MAKERS BnB</h1>
+    <h2>World’s leading London-based BnB site!</h2>
 
-        <!--
-            Head to https://github.com/makersacademy/web-applications-in-python/blob/main/pills/loading_css_or_static_files.md
-            If you're wondering how the CSS file below is being loaded.
-        -->
-        <link rel="stylesheet" href="/static/homepage.css" >
-    </head>
-    <body>
-        <h1>MAKERS BnB</h1>
-        <h2>World’s leading London-based BnB site!</h2>
-            <form action="/" method="post"></form>
-            <p>
-                <!-- These `label` tags are important for accessibility -->
-                <label for="username">Username:</label>
-
-                <!-- The `type` attribute says what kind of field this is -->
-                <!-- The `name` attribute says what parameter name should be sent to the server -->
-                <!-- The `id` field here is used to link it to the `for` tag in the label -->
-                <input type="text" name="username" id="username">
-            </p>
-            <p>
-                <label for="password">Password:</label>
-                <input type="password" name="password" id="password">
-            </p>
-            <p>
-                <!-- `type` is submit here, to indicate it is a button -->
-                <!-- `value` is used as the button's text -->
-                <input type="submit" value="Login">
-            </p>
-
-        </form>
+    <!-- :white_check_mark: Fixed login form -->
+    <form action="/" method="post">
         <p>
-            <input type="submit" value="Create Account">
+            <label for="username">Username:</label>
+            <input type="text" name="username" id="username">
         </p>
         <p>
-            <img src="/static/images/big_ben.jpg" alt="Big Ben" width="400">
+            <label for="password">Password:</label>
+            <input type="password" name="password" id="password">
         </p>
-    </body>
+        <p>
+            <input type="submit" value="Login">
+        </p>
+    </form>
+
+    <!-- Optional: Create Account button (currently not functional unless linked) -->
+    <p>
+        <a href="/create_account"><input type="button" value="Create Account"></a>
+    </p>
+
+    <p>
+        <img src="/static/images/big_ben.jpg" alt="Big Ben" width="400">
+    </p>
+</body>
 </html>
-
-
-
 

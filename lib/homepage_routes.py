@@ -1,31 +1,27 @@
 import os
 from flask import Flask, request, render_template, flash, redirect
-from lib.database_connection import get_flask_database_connection
+from lib.database_connection import get_flask_database_connection , DatabaseConnection
+from lib.user_repositiory import UserRepository
 
-# == Your Routes Here ==
 
-# GET /index
-# Returns the homepage
-# Try it:
-#   ; open http://localhost:5001/index
 def apply_homepage_routes(app):
-
-    @app.route('/index', methods=['GET'])
-    def get_index():
-        return render_template('index.html')
-
+    connection = get_flask_database_connection(app)
+    user_repo = UserRepository(connection)
+    
     @app.route("/", methods=["GET", "POST"])
-    def home():
+    def login():
         if request.method == "POST":
             username = request.form["username"]
             password = request.form["password"]
 
-            # You can add user verification logic here later
+            user = user_repo.find_by_username(username)
 
-            # Redirect to the user page
-            return redirect(url_for("PAGE TO BE DETERMINED"))
+            if not user or user.password != password:
+                flash("Incorrect username or password")
+                return render_template("home.html")
 
-        # On GET request, show the login page
+            return redirect("/userpage")
+
         return render_template("home.html")
 
     # Left in as would be userpage
