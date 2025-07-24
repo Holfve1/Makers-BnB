@@ -2,7 +2,7 @@ import os
 from flask import Flask, request, render_template, flash, redirect, session
 from lib.database_connection import get_flask_database_connection , DatabaseConnection
 from lib.user_repositiory import UserRepository
-
+from lib.user import User
 
 def apply_homepage_routes(app):
     
@@ -18,12 +18,11 @@ def apply_homepage_routes(app):
 
             if not user or user.password != password:
                 flash("Incorrect username or password")
-                return render_template("home.html")
 
-            session['user_id'] = user.id
-
+                return redirect("/")
+            session['user_id']=user.id
+            
             return redirect("/userpage")
 
         return render_template("home.html")
 
- 

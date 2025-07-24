@@ -9,6 +9,7 @@ def apply_userpage_routes(app):
 
     @app.route('/userpage', methods=['GET'])
     def userpage_display():
+
         connection = get_flask_database_connection(app)
         user_repo = UserRepository(connection)
         space_repo = SpaceRepository(connection)
@@ -17,6 +18,7 @@ def apply_userpage_routes(app):
         if not user_id:
             flash("Please log in.")
             return redirect('/')
+
 
         user = user_repo.find(user_id)
         user_spaces = space_repo.find_by_user_id(user_id)
