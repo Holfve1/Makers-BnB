@@ -10,6 +10,15 @@
     </audio>
     <h1>MAKERS BnB</h1>
     <h2>World’s leading London-based BnB site!</h2>
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <ul class="flashes">
+            {% for message in messages %}
+                <li>{{ message }}</li>
+            {% endfor %}
+            </ul>
+        {% endif %}
+    {% endwith %}
 
     <!-- :white_check_mark: Fixed login form -->
     <form action="/" method="post">
