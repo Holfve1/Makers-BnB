@@ -14,9 +14,11 @@
     <div class="user-box">Email: {{email}}<br>Phone: {{phone_number}}</div>
 
     <div class="button-row">
-      <button>Add Space</button>
+      <form action="/add_space" method="post">
+        <button type="submit" class="space-button">Add Space</button>
+      </form>
       <form action="/find_space" method="post">
-        <button type="submit">Find Space</button>
+        <button type="submit" class="space-button">Find Space</button>
       </form>
     </div>
 

@@ -39,6 +39,12 @@ header {
   margin-bottom: 20px;
 }
 
+form .space-button {
+  width: 249px !important; /* match whatever size looks right */
+  padding: 10px;
+  font-size: 16px;
+}
+
 .button-row button {
   width: 48%;
   padding: 10px;
