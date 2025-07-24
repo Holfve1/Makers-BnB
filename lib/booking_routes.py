@@ -5,12 +5,12 @@ from lib.space import Space # Make sure lib.space is updated
 
 def apply_booking_routes(app):
 
-    @app.route('/find_space', methods=['GET'])
+    @app.route('/find_space', methods=['GET'], endpoint='show_search_form')
     def show_search_form():
         return render_template('find_space.html')  
 
-    @app.route('/find_space', methods=['POST'])
-    def find_space():
+    @app.route('/find_space', methods=['POST'], endpoint='handle_find_space')
+    def find_space_page():
         location = request.form.get('location')
         space_type = request.form.get('type') # Renamed from 'type' to 'space_type' to avoid conflict with Python's built-in type
         start_date = request.form.get('start_date')
