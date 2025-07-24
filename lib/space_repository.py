@@ -5,31 +5,37 @@ class SpaceRepository:
         self.connection = connection
 
     def all(self):
-        rows = self.connection.execute("SELECT * FROM listings")
-        return [Space(row["id"], row["person"], row["location"], row["type"], row["start_date"], row["end_date"], row["price_per_night"]) for row in rows]
+        rows = self.connection.execute("SELECT * FROM spaces")
+        # Update to match new Space constructor and column names
+        return [Space(row["id"], row["name"], row["description"], row["location"], row["type"], row["start_date"], row["end_date"], row["price_per_night"], row["user_id"]) for row in rows]
 
     def find(self, id):
-        rows = self.connection.execute("SELECT * FROM listings WHERE id = %s", [id])
+        rows = self.connection.execute("SELECT * FROM spaces WHERE id = %s", [id])
         row = rows[0]
-        return Space(row["id"], row["person"], row["location"], row["type"], row["start_date"], row["end_date"], row["price_per_night"])
+        # Update to match new Space constructor and column names
+        return Space(row["id"], row["name"], row["description"], row["location"], row["type"], row["start_date"], row["end_date"], row["price_per_night"], row["user_id"])
 
     def create(self, space):
+        # Update to insert into 'spaces' table with new columns
         self.connection.execute(
-            "INSERT INTO listings (person, location, type, start_date, end_date, price_per_night) VALUES (%s, %s, %s, %s, %s, %s)",
-            [space.person, space.location, space.type, space.start_date, space.end_date, space.price_per_night]
+            "INSERT INTO spaces (name, description, location, type, start_date, end_date, price_per_night, user_id) VALUES (%s, %s, %s, %s, %s, %s, %s, %s)",
+            [space.name, space.description, space.location, space.type, space.start_date, space.end_date, space.price_per_night, space.user_id]
         )
         return None
 
-    def search(self, location, type, start_date, end_date, price_min, price_max):
+    def search(self, location, space_type, start_date, end_date, price_min, price_max):
+        # Update to query 'spaces' table and use correct column names
         rows = self.connection.execute(
             """
-            SELECT * FROM listings
+            SELECT * FROM spaces
             WHERE location ILIKE %s
             AND type ILIKE %s
             AND start_date <= %s
             AND end_date >= %s
             AND price_per_night BETWEEN %s AND %s
             """,
-            [f"%{location}%", f"%{type}%", start_date, end_date, price_min, price_max]
+            [f"%{location}%", f"%{space_type}%", start_date, end_date, price_min, price_max]
         )
-        return [Space(row["id"], row["person"], row["location"], row["type"], row["start_date"], row["end_date"], row["price_per_night"]) for row in rows]
+        # Update to match new Space constructor and column names
+        return [Space(row["id"], row["name"], row["description"], row["location"], row["type"], row["start_date"], row["end_date"], row["price_per_night"], row["user_id"]) for row in rows]
+
