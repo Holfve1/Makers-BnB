@@ -33,3 +33,12 @@ class UserRepository():
             return None
         row = rows[0]
         return User(row['id'], row['username'], row['password'], row['email'], row['phone_number'])
+    
+    def find_by_email(self, email):
+        rows = self.connection.execute(
+        'SELECT * FROM users WHERE email = %s', [email]
+        )
+        if not rows:
+            return None
+        row = rows[0]
+        return User(row['id'], row['username'], row['password'], row['email'], row['phone_number'])
