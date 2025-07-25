@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
     <title>MakersBnB</title>
     <link rel="stylesheet" href="/static/homepage.css">
 </head>
@@ -8,43 +9,37 @@
     <audio controls>
         <source src="/static/audio/jet2holiday_with_makersbnb_voice.mp3" type="audio/mpeg">
     </audio>
-    <h1>MAKERS BnB</h1>
-    <h2>World’s leading London-based BnB site!</h2>
 
-    <!-- :white_check_mark: Fixed login form -->
-    <form action="/" method="post">
-        <p>
-            <label for="username">Username:</label>
-            <input type="text" name="username" id="username">
-        </p>
-        <p>
-            <label for="password">Password:</label>
-            <input type="password" name="password" id="password">
-        </p>
-        <p>
-            {% with messages = get_flashed_messages() %}
-                {% if messages %}
-                    <ul class="flashes">
-                    {% for message in messages %}
-                        <li>{{ message }}</li>
-                    {% endfor %}
-                    </ul>
-                {% endif %}
-            {% endwith %}
-        </p>
-        <p>
-            <input type="submit" value="Login">
-        </p>
-    </form>
+    <div class="form-background">
+        <h1>MAKERS BnB</h1>
+        <h2>World’s leading London-based BnB site!</h2>
 
-    <!-- Optional: Create Account button (currently not functional unless linked) -->
-    <p>
+        <form action="/" method="post">
+            <p>
+                <label for="username">Username:</label>
+                <input type="text" name="username" id="username">
+            </p>
+            <p>
+                <label for="password">Password:</label>
+                <input type="password" name="password" id="password">
+            </p>
+            <p>
+                {% with messages = get_flashed_messages() %}
+                    {% if messages %}
+                        <ul class="flashes">
+                        {% for message in messages %}
+                            <li>{{ message }}</li>
+                        {% endfor %}
+                        </ul>
+                    {% endif %}
+                {% endwith %}
+            </p>
+            <p>
+                <input type="submit" value="Login">
+            </p>
+        </form>
+
         <a href="/create_account"><input type="button" value="Create Account"></a>
-    </p>
-
-    <p>
-        <img src="/static/images/big_ben.jpg" alt="Big Ben" width="400">
-    </p>
+    </div>
 </body>
 </html>
-
