@@ -45,8 +45,16 @@ def apply_userpage_routes(app):
         connection = get_flask_database_connection(app)
         repository = SpaceRepository(connection)
 
-        name = request.form['name']
+        name = request.form.get('name')
+        if not name:
+            flash("Name is required.")
+            return redirect('/userpage')
+
         description = request.form['description']
+        location = request.form['location']
+        type = request.form['type']
+        start_date = request.form['start_date']
+        end_date = request.form['end_date']
         price_per_night = request.form['price_per_night']
         
         # Get user_id from session
@@ -76,7 +84,7 @@ def apply_userpage_routes(app):
             return redirect('/userpage')
 
         # All good – create space
-        space = Space(None, name, description, price_per_night, user_id)
+        space = Space(None, name, description, location, type, start_date, end_date, price_per_night, user_id)
         repository.create(space)
         #print(f"Inserted space: {space.name}, {space.description}, {space.price_per_night}, user_id: {space.user_id}")
 
