@@ -38,5 +38,3 @@ INSERT INTO spaces (name, description, location, type, start_date, end_date, pri
 INSERT INTO spaces (name, description, location, type, start_date, end_date, price_per_night, user_id) VALUES ('The Tower of London', 'Very old. Very quaint. Lovely stuff.', 'London', 'Historic Site', '2025-07-24', '2026-12-31', 999.99, 3);
 
 
-
-

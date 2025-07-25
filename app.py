@@ -6,6 +6,7 @@ from lib.user_routes import apply_user_routes
 
 
 
+
 # Create a new Flask app
 app = Flask(__name__)
 app.secret_key = 'i_dont_get_this'
