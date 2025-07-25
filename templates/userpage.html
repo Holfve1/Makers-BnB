@@ -11,7 +11,16 @@
     <header>
       <h1>Welcome {{username}}</h1>
     </header>
-    <div class="user-box">Email: {{email}}<br>Phone: {{phone_number}}</div>
+    <div class="user-box">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <div>
+          Email: {{email}}<br>Phone: {{phone_number}}
+        </div>
+        <div>
+          <a href="/sign_out" style="text-decoration: none; color: rgb(25, 6, 234);">Sign Out</a>
+        </div>
+      </div>
+    </div>
 
     <div class="button-row">
       <form action="/add_space" method="post">
