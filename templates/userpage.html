@@ -14,7 +14,7 @@
     <div class="user-box">Email: {{email}}<br>Phone: {{phone_number}}</div>
 
     <div class="button-row">
-      <!-- Form for adding a space: includes inputs and submit button -->
+      <!-- Form for adding a space --> 
       <form action="/add_space" method="post">
         <div class="card">
           <div class="tooltip">
@@ -70,19 +70,16 @@
         </div>
       </form>
 
-      <!-- Separate form for Find Space -->
+      <!--  form for Find Space -->
       <form action="/find_space" method="post">
         <button type="submit" class="space-button">Find Space</button>
       </form>
     </div>
 
     <div class="content-row">
-      <div class="rounded-button">Up-coming<br>Holidays</div>
-
-      <!-- Dropdown -->
+      <!-- Your Spaces Dropdown -->
       <div class="dropdown-container">
         <div class="dropdown-header" onclick="toggleDropdown()">Your Spaces ▾</div>
-
         <div id="dropdown-content" class="dropdown-body hidden">
           {% if spaces %}
             <ul>
@@ -98,7 +95,7 @@
     </div>
   </div>
 
-  <!-- Simple toggle script -->
+  <!-- Scripts -->
   <script>
     function toggleDropdown() {
       const content = document.getElementById('dropdown-content');
