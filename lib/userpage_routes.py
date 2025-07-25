@@ -97,4 +97,10 @@ def apply_userpage_routes(app):
         repository = SpaceRepository(connection)
         space = repository.find(id)
         return render_template("listings.html", listings=[space])
+    
+    @app.route('/sign_out')
+    def sign_out():
+        session.clear()
+        flash("You have signed out.")
+        return redirect('/')
         
