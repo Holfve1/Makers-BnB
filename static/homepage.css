@@ -1,5 +1,5 @@
 
-body {
+ body {
   font-family: 'Comic Sans MS', cursive, sans-serif;
   background-color: #fefae0;
   display: flex;
@@ -22,16 +22,33 @@ h2 {
   text-align: center;
 }
 
-
-form {
+.form-background {
   width: 100%;
   max-width: 400px;
-  background-color: white;
+  background-image: url('/static/images/big_ben.jpg');
+  background-size: cover;
+  background-position: center;
   padding: 30px;
   border: 2px solid black;
   border-radius: 20px;
   box-shadow: 2px 2px 0 black;
   margin-bottom: 20px;
+  color: white;
+  position: relative;
+}
+
+.form-background h1,
+.form-background h2,
+.form-background label {
+  color: white;
+  text-shadow: 1px 1px 2px black;
+}
+
+.form-background form {
+  background-color: rgba(255, 255, 255, 0.85);
+  padding: 20px;
+  border-radius: 16px;
+  color: black;
 }
 
 label {
@@ -58,19 +75,16 @@ input[type="button"] {
   transition: background-color 0.3s, color 0.3s;
 }
 
-
 input[type="submit"]:hover,
 input[type="button"]:hover {
   background-color: black;
   color: white;
 }
 
-
 a input[type="button"] {
   width: 100%;
   text-align: center;
 }
-
 
 img {
   border: 2px solid black;
@@ -92,4 +106,3 @@ img {
   margin-bottom: 10px;
   text-align: center;
 }
-
