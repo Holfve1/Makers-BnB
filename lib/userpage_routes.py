@@ -89,4 +89,18 @@ def apply_userpage_routes(app):
         #print(f"Inserted space: {space.name}, {space.description}, {space.price_per_night}, user_id: {space.user_id}")
 
         return render_template('thankyou.html')
+    
+
+    @app.route('/spaces/<int:id>')
+    def show_space(id):
+        connection = get_flask_database_connection(app)
+        repository = SpaceRepository(connection)
+        space = repository.find(id)
+        return render_template("listings.html", listings=[space])
+    
+    @app.route('/sign_out')
+    def sign_out():
+        session.clear()
+        flash("You have signed out.")
+        return redirect('/')
         
