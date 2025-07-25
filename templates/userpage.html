@@ -23,6 +23,7 @@
     </div>
 
     <div class="button-row">
+
       <form action="/add_space" method="post">
         <button type="submit" class="space-button">Add Space</button>
       </form>
@@ -82,14 +83,17 @@
           <span class="tooltiptext">Please input the date your space is Available</span>
         </div>
 
-      </div>
 
-      <div class="rounded-button">Up-coming<br>Holidays</div>
+      <!--  form for Find Space -->
+      <form action="/find_space" method="post">
+        <button type="submit" class="space-button">Find Space</button>
+      </form>
+    </div>
 
-      <!-- Dropdown -->
+    <div class="content-row">
+      <!-- Your Spaces Dropdown -->
       <div class="dropdown-container">
         <div class="dropdown-header" onclick="toggleDropdown()">Your Spaces ▾</div>
-
         <div id="dropdown-content" class="dropdown-body hidden">
           {% if spaces %}
             <ul>
@@ -105,7 +109,6 @@
 
     </div>
   </div>
-    <!-- Javascript -->
   <script>
     function toggleDropdown() {
       const content = document.getElementById('dropdown-content');
