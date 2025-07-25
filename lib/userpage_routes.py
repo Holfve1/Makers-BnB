@@ -39,3 +39,46 @@ def apply_userpage_routes(app):
     def find_space():
         return render_template("find_space.html")
 
+    @app.route('/add_space', methods=['POST'])
+    
+    def add_space():
+        connection = get_flask_database_connection(app)
+        repository = SpaceRepository(connection)
+
+        name = request.form['name']
+        description = request.form['description']
+        price_per_night = request.form['price_per_night']
+        
+        # Get user_id from session
+        user_id = session.get('user_id')
+        if not user_id:
+            flash("You must be logged in to add a space.")
+            return redirect('/')
+        
+        # Check if space with this name already exists for the user
+        #existing_space = repository.find_by_name_and_user_id(name, user_id)
+        #if existing_space:
+         #   flash("You already have a space with this name. Please choose a different name.")
+          #  return redirect('/userpage')
+
+        # Description validation
+        if len(description) > 100:
+            flash("Description must be 100 characters or fewer.")
+            return redirect('/userpage')
+
+        # Price validation
+        try:
+            price_per_night = float(price_per_night)
+            if price_per_night <= 0:
+                raise ValueError
+        except ValueError:
+            flash("Price per night must be a positive number.")
+            return redirect('/userpage')
+
+        # All good – create space
+        space = Space(None, name, description, price_per_night, user_id)
+        repository.create(space)
+        #print(f"Inserted space: {space.name}, {space.description}, {space.price_per_night}, user_id: {space.user_id}")
+
+        return render_template('thankyou.html')
+        

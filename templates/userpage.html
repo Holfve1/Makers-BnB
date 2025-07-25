@@ -31,12 +31,12 @@
           <span class="tooltiptext">Enter the name of the space</span>
         </div>
 
-        <div class="tooltip">
-          <label>Description:<br>
-            <input type="text" name="description" class="input-field">
-          </label>
-          <span class="tooltiptext">Briefly describe your space</span>
-        </div>
+          <div class="tooltip">
+            <label>Description:<br>
+              <input type="text" name="description" class="input-field" required>
+            </label>
+            <span class="tooltiptext">Briefly describe your space</span>
+          </div>
 
         <div class="tooltip">
           <label>Price:<br>
@@ -75,6 +75,7 @@
 
       </div>
 
+    <div class="content-row">
       <div class="rounded-button">Up-coming<br>Holidays</div>
 
       <!-- Dropdown -->
@@ -93,10 +94,10 @@
           {% endif %}
         </div>
       </div>
-
     </div>
   </div>
-    <!-- Javascript -->
+
+  <!-- Simple toggle script -->
   <script>
     function toggleDropdown() {
       const content = document.getElementById('dropdown-content');
