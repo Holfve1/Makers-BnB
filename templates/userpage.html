@@ -14,69 +14,67 @@
     <div class="user-box">Email: {{email}}<br>Phone: {{phone_number}}</div>
 
     <div class="button-row">
-      <!-- Form for adding a space: includes inputs and submit button -->
       <form action="/add_space" method="post">
-        <div class="card">
-          <div class="tooltip">
-            <label>Title:<br>
-              <input type="text" name="name" class="input-field" required>
-            </label>
-            <span class="tooltiptext">Enter the name of the space</span>
-          </div>
-
-          <div class="tooltip">
-            <label>Description:<br>
-              <input type="text" name="description" class="input-field" required>
-            </label>
-            <span class="tooltiptext">Briefly describe your space</span>
-          </div>
-
-          <div class="tooltip">
-            <label>Price per Night:<br>
-              <input type="text" name="price_per_night" class="input-field" required>
-            </label>
-            <span class="tooltiptext">Set the price in USD</span>
-          </div>
-
-          <div class="tooltip">
-            <label>Type:<br>
-              <input type="text" name="type" class="input-field" required>
-            </label>
-            <span class="tooltiptext">What type of space is this? eg Flat, Palace</span>
-          </div>
-
-          <div class="tooltip">
-            <label>Location:<br>
-              <input type="text" name="location" class="input-field" required>
-            </label>
-            <span class="tooltiptext">Please input location of space</span>
-          </div>
-
-          <div class="tooltip">
-            <label>Availability Start Date:<br>
-              <input type="text" name="start_date" class="input-field" required>
-            </label>
-            <span class="tooltiptext">Please input the date your space is available</span>
-          </div>
-
-          <div class="tooltip">
-            <label>Availability End Date:<br>
-              <input type="text" name="end_date" class="input-field" required>
-            </label>
-            <span class="tooltiptext">Please input the date your space is available until</span>
-          </div>
-
-          <button type="submit" class="rounded-button">Add Space</button>
-        </div>
+        <button type="submit" class="space-button">Add Space</button>
       </form>
-
-      <!-- Separate form for Find Space -->
       <form action="/find_space" method="post">
         <button type="submit" class="space-button">Find Space</button>
       </form>
     </div>
 
     <div class="content-row">
+      <div class="card">
+        <div class="tooltip">
+          <label>Title:<br>
+            <input type="text" name="name" class="input-field">
+          </label>
+          <span class="tooltiptext">Enter the name of the space</span>
+        </div>
+
+        <div class="tooltip">
+          <label>Description:<br>
+            <input type="text" name="description" class="input-field">
+          </label>
+          <span class="tooltiptext">Briefly describe your space</span>
+        </div>
+
+        <div class="tooltip">
+          <label>Price:<br>
+            <input type="text" name="price_per_date" class="input-field">
+          </label>
+          <span class="tooltiptext">Set the price in USD</span>
+        </div>
+
+        <div class="tooltip">
+          <label>type:<br>
+            <input type="text" name="type" class="input-field">
+          </label>
+          <span class="tooltiptext">What type of space is this? eg Flat, Palace</span>
+        </div>
+
+        <div class="tooltip">
+          <label>Location:<br>
+            <input type="text" name="location" class="input-field">
+          </label>
+          <span class="tooltiptext">Please input location of space</span>
+        </div>
+
+        <div class="tooltip">
+          <label>Availability Start Date:<br>
+            <input type="text" name="start_date" class="input-field">
+          </label>
+          <span class="tooltiptext">Please input the date your space is Available</span>
+        </div>
+
+        <div class="tooltip">
+          <label>Availability End Date:<br>
+            <input type="text" name="end_Date" class="input-field">
+          </label>
+          <span class="tooltiptext">Please input the date your space is Available</span>
+        </div>
+
+      </div>
+
       <div class="rounded-button">Up-coming<br>Holidays</div>
 
       <!-- Dropdown -->
@@ -87,7 +85,7 @@
           {% if spaces %}
             <ul>
               {% for space in spaces %}
-                <li>{{ space.name }}</li>
+                <li><a href="/spaces/{{ space.id }}">{{ space.name }}</a></li>
               {% endfor %}
             </ul>
           {% else %}
@@ -95,10 +93,10 @@
           {% endif %}
         </div>
       </div>
+
     </div>
   </div>
-
-  <!-- Simple toggle script -->
+    <!-- Javascript -->
   <script>
     function toggleDropdown() {
       const content = document.getElementById('dropdown-content');
